@@ -85,7 +85,7 @@ wc -c data/calib.txt
 ./llama.cpp/build/bin/llama-perplexity \
     -m gguf/qwen2.5-1.5b-f16.gguf \
     -f data/wikitext-2-raw/wiki.test.raw \
-    -c 512
+    -c 512 #--chunks 50
 ```
 
 Основные параметры:
@@ -112,12 +112,12 @@ Final estimate: PPL = 9.1234 +/- 0.0567
 ### 2.2 Все кванты вручную
 
 ```bash
-for T in Q8_0 Q6_K Q5_K_M Q4_K_M Q4_0 Q3_K_M Q2_K; do
+for T in f16 Q8_0 Q6_K Q5_K_M Q4_K_M Q4_0 Q3_K_M Q2_K; do
   echo "=== $T ==="
   ./llama.cpp/build/bin/llama-perplexity \
       -m gguf/qwen2.5-1.5b-$T.gguf \
       -f data/wikitext-2-raw/wiki.test.raw \
-      -c 512 2>&1 | tee results/ppl-$T.log | grep "Final estimate"
+      -c 512 --chunks 50 2>&1 | tee results/ppl-$T.log | grep "Final estimate"
 done
 ```
 
