@@ -14,14 +14,14 @@
 
 ```bash
 ls gguf/*.gguf
-ls llama.cpp/build/bin | grep -E "llama-(perplexity|quantize|imatrix|cli)"
+ls llama.cpp/build/bin | grep -E "llama-(perplexity|quantize|imatrix|cli|completion)"
 source .venv/bin/activate        # окружение с datasets, matplotlib, pandas
 ```
 
 Должны быть:
 
 - `gguf/qwen2.5-1.5b-f16.gguf` (эталон) и кванты `Q8_0`, `Q6_K`, `Q5_K_M`, `Q4_K_M`, `Q4_0`, `Q3_K_M`, `Q2_K`;
-- бинарники `llama-perplexity`, `llama-quantize`, `llama-imatrix`, `llama-cli`;
+- бинарники `llama-perplexity`, `llama-quantize`, `llama-imatrix`, `llama-completion`;
 - каталоги `data/` и `results/`.
 
 Если чего-то не хватает, вернитесь к [части 1](practice_1_quantization_llamacpp.md).
@@ -398,7 +398,7 @@ python sweep.py --types Q4_K_M Q3_K_M Q2_K IQ3_M IQ2_XS --imatrix gguf/imatrix.g
 ```bash
 for T in f16 Q8_0 Q4_K_M Q3_K_M Q2_K; do
   echo "=================== $T ==================="
-  ./llama.cpp/build/bin/llama-cli \
+  ./llama.cpp/build/bin/llama-completion \
       -m gguf/qwen2.5-1.5b-$T.gguf \
       -no-cnv --temp 0 --seed 42 \
       -p "Объясни простыми словами, что такое квантование нейронных сетей." \
